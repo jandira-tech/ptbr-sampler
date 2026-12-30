@@ -49,7 +49,7 @@ dependencies = [
     # Vectorised sampling primitives (see docs/architecture.md).
     'numpy>=2.0',
     # Partitioned Parquet store fetched lazily into runtime cache.
-    'pyarrow>=17.0',
+    'pyarrow>=26.0.1',
 ]
 
 [project.urls]
