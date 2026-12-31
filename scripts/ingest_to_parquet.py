@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-import datetime
+import datetime as dt
 import json
 import math
 import shutil
@@ -113,7 +113,7 @@ def _write_origin_sidecar(out_dir: Path, *, source: str, url: str, rows: int, ex
     back to the upstream source without grepping the ingester. Keep the
     payload small and machine-readable.
     """
-    now_iso = datetime.datetime.now(datetime.UTC).isoformat(timespec='seconds')
+    now_iso = dt.datetime.now(dt.UTC).isoformat(timespec='seconds')
     payload: dict[str, object] = {
         'source': source,
         'url': url,
@@ -701,7 +701,7 @@ def _write_count_partition_2022(
         'rows': len(names),
         'count_sum': int(sum(counts)),
         'weight_sum': math.fsum(weights),
-        'built_at_utc': datetime.datetime.now(datetime.UTC).isoformat(),
+        'built_at_utc': dt.datetime.now(dt.UTC).isoformat(),
     }
     (dest_dir / 'data_origin.json').write_text(json.dumps(sidecar, indent=2) + '\n', encoding='utf-8')
 
@@ -864,7 +864,7 @@ def ingest_ibge_2022(raw_dir: Path, out_root: Path) -> dict[str, Any]:
                     'grain': 'national_sex_prior_nullable',
                     'rows': len(prior_cols['name']),
                     'disclosure_threshold': 20,
-                    'built_at_utc': datetime.datetime.now(datetime.UTC).isoformat(),
+                    'built_at_utc': dt.datetime.now(dt.UTC).isoformat(),
                 },
                 indent=2,
             )
@@ -952,7 +952,7 @@ def ingest_ibge_2022(raw_dir: Path, out_root: Path) -> dict[str, Any]:
                     **base_meta,
                     'grain': 'uf_resident_population_2022',
                     'rows': states.num_rows,
-                    'built_at_utc': datetime.datetime.now(datetime.UTC).isoformat(),
+                    'built_at_utc': dt.datetime.now(dt.UTC).isoformat(),
                 },
                 indent=2,
             )
